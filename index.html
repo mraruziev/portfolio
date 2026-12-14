@@ -1092,6 +1092,68 @@ footer .built {
   background:rgba(232,185,59,0.12);border:1px solid rgba(232,185,59,0.4);color:var(--gold,#E8B93B);
   border-radius:9px;padding:0.7rem 1rem;transition:background .18s ease;}
 .news-story .go:hover{background:rgba(232,185,59,0.22);}
+
+/* ---------- where I build: org cards ---------- */
+/* Three 2.5:1 cards right under the hero. A soft light sweeps across each card
+   in turn, and on hover a spotlight follows the cursor (the --mx/--my values
+   come from the small script at the end of the page). --tint is the brand
+   colour of the card, --link the colour of its address. */
+section.s.orgs-strip{padding-top:3.5rem;padding-bottom:0;}
+.org-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;}
+@media(max-width:1180px){.org-card{gap:0.8rem;padding:0.75rem;}.org-text b{font-size:1rem;}.org-line{font-size:0.78rem;}}
+@media(max-width:900px){.org-row{grid-template-columns:1fr;max-width:560px;}.org-card{gap:1rem;padding:0.9rem;}}
+.org-card{--tint:255,198,39;--link:255,198,39;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.5/1;
+  display:flex;align-items:center;gap:1rem;padding:0.9rem;border-radius:16px;text-decoration:none;color:var(--ink);
+  background:linear-gradient(120deg,rgba(var(--tint),0.18),rgba(255,255,255,0.02) 58%),var(--bg-card);
+  border:1px solid rgba(var(--tint),0.34);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
+.org-card:hover{color:var(--ink);transform:translateY(-3px);border-color:rgba(var(--tint),0.75);
+  box-shadow:0 14px 40px -14px rgba(var(--tint),0.55);}
+.org-card::before{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:40%;z-index:4;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06) 30%,rgba(255,255,255,0.30) 50%,rgba(255,255,255,0.06) 70%,transparent);
+  transform:translateX(-140%) skewX(-18deg);animation:org-sweep 6s ease-in-out infinite;}
+.org-card:nth-child(2)::before{animation-delay:.7s;}
+.org-card:nth-child(3)::before{animation-delay:1.4s;}
+@keyframes org-sweep{0%{transform:translateX(-140%) skewX(-18deg);}35%,100%{transform:translateX(290%) skewX(-18deg);}}
+.org-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(var(--tint),0.30),transparent 65%);}
+.org-card:hover::after{opacity:1;}
+.org-logo{position:relative;z-index:3;height:100%;aspect-ratio:1/1;flex:none;border-radius:12px;overflow:hidden;
+  display:grid;place-items:center;box-shadow:0 6px 18px -8px rgba(0,0,0,0.8);}
+.org-logo img{width:100%;height:100%;object-fit:contain;display:block;}
+.org-logo--pad img{width:62%;height:62%;}
+.org-logo--pad{background:radial-gradient(circle at 30% 25%,#2c2c37,#101015);border:1px solid rgba(255,255,255,0.12);}
+.org-logo--badge img{width:90%;height:90%;}
+.org-logo--badge{background:radial-gradient(circle at 30% 25%,#2c2c37,#101015);border:1px solid rgba(255,255,255,0.12);}
+.org-text{position:relative;z-index:3;display:flex;flex-direction:column;gap:0.3rem;min-width:0;}
+.org-text b{font-family:var(--font-display);font-size:1.12rem;font-weight:700;line-height:1.15;}
+.org-line{font-size:0.82rem;line-height:1.4;color:var(--ink-soft);}
+.org-url{font-family:var(--font-mono);font-size:0.74rem;letter-spacing:0.03em;color:rgb(var(--link));}
+@media(prefers-reduced-motion:reduce){.org-card::before{animation:none;opacity:0;}.org-card{transition:none;}}
+
+/* ---------- latest builds ---------- */
+.build{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.2rem;align-items:center;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:1.4rem;}
+.build + .build{margin-top:1.6rem;}
+.build--flip .build-media{order:2;}
+@media(max-width:860px){.build{grid-template-columns:1fr;gap:1.3rem;padding:1rem;}.build--flip .build-media{order:0;}}
+.build-main{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--bg-card);}
+.build-square{aspect-ratio:1/1;}
+.build-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.6rem;margin-top:0.6rem;}
+.build-thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;background:var(--bg-card);}
+.build-kicker{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-mute);}
+.build-kicker .tag{color:var(--bg);background:var(--gold);border-radius:999px;padding:0.15rem 0.6rem;font-weight:700;letter-spacing:0.05em;}
+.build-body h3{font-family:var(--font-display);font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:700;line-height:1.15;
+  letter-spacing:-0.02em;margin:0.8rem 0;color:var(--ink);}
+.build-body p{color:var(--ink-soft);line-height:1.65;font-size:0.97rem;margin:0 0 1rem;}
+.build-body p.build-note{font-size:0.9rem;}
+.flow{list-style:none;counter-reset:flow;margin:0 0 1.1rem;padding:0;display:grid;gap:0.45rem;}
+.flow li{counter-increment:flow;display:flex;gap:0.6rem;align-items:baseline;font-size:0.93rem;line-height:1.45;color:var(--ink-soft);
+  padding:0.55rem 0.8rem;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);}
+.flow li::before{content:counter(flow,decimal-leading-zero);font-family:var(--font-mono);font-size:0.72rem;color:var(--gold);flex:none;}
+.flow li b{color:var(--ink);font-weight:600;flex:none;min-width:4.6em;}
+.build-chips{display:flex;flex-wrap:wrap;gap:0.45rem;}
+.build-chips span{font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-soft);border:1px solid rgba(255,255,255,0.14);
+  border-radius:999px;padding:0.28rem 0.7rem;}
 </style>
 </head>
 <body>
@@ -1142,6 +1204,83 @@ footer .built {
         </div>
     </div>
 </header>
+
+
+<!-- =========================== WHERE I BUILD =========================== -->
+<section class="s orgs-strip" id="orgs" aria-label="Where I build">
+    <div class="s-eyebrow">Where I build</div>
+    <div class="org-row">
+      <a class="org-card" style="--tint:255,198,39;--link:255,198,39" href="https://bestarorg.uz" target="_blank" rel="noopener">
+        <span class="org-logo org-logo--pad"><img src="images/orgs/bestarorg.png" alt="BESTARORG logo" loading="lazy"></span>
+        <span class="org-text">
+          <b>BESTARORG</b>
+          <span class="org-line">The engineering company I co-founded. CropSCOUT is our flagship.</span>
+          <span class="org-url">bestarorg.uz ↗</span>
+        </span>
+      </a>
+      <a class="org-card" style="--tint:199,56,99;--link:255,198,39" href="https://asudronedevils.com" target="_blank" rel="noopener">
+        <span class="org-logo"><img src="images/orgs/dronedevils.jpg" alt="Drone Devils logo" loading="lazy"></span>
+        <span class="org-text">
+          <b>Drone Devils</b>
+          <span class="org-line">The ASU club I co-founded to build, program and fly drones.</span>
+          <span class="org-url">asudronedevils.com ↗</span>
+        </span>
+      </a>
+      <a class="org-card" style="--tint:30,181,230;--link:92,200,240" href="https://joinuzsa.com" target="_blank" rel="noopener">
+        <span class="org-logo org-logo--badge"><img src="images/orgs/uzsa.png" alt="UZSA logo" loading="lazy"></span>
+        <span class="org-text">
+          <b>UZSA</b>
+          <span class="org-line">Uzbek Students Association at ASU. I serve as vice president.</span>
+          <span class="org-url">joinuzsa.com ↗</span>
+        </span>
+      </a>
+    </div>
+</section>
+
+
+<!-- =========================== LATEST BUILDS =========================== -->
+<section class="s" id="builds">
+    <div class="s-eyebrow">Latest builds</div>
+    <h2 class="s-title">what&rsquo;s on my bench right now</h2>
+    <p class="s-sub">a PLC-run production cell for EGR 494, and a 3-inch Cinewhoop</p>
+
+    <article class="build">
+      <div class="build-media">
+        <img class="build-main" src="images/builds/egr494_station.jpg" alt="The HAS-200 automation station: box magazine, vacuum transfer head, conveyor and stack light" loading="lazy">
+        <div class="build-thumbs">
+          <img src="images/builds/egr494_magazine.jpg" alt="Box magazine and vacuum transfer head" loading="lazy">
+          <img src="images/builds/egr494_conveyor.jpg" alt="Conveyor with the stack light" loading="lazy">
+          <img src="images/builds/egr494_reject.jpg" alt="Pneumatic reject cylinder beside the conveyor" loading="lazy">
+        </div>
+      </div>
+      <div class="build-body">
+        <div class="build-kicker"><span class="tag">EGR 494</span><span>Robotic Systems Integration · Fall 2026</span></div>
+        <h3>Production routine for the HAS-200 station</h3>
+        <p>With my station team I programmed the production cycle for the HAS-200 automation cell in Studio 5000 ladder logic on an Allen-Bradley PLC. One press of start runs a single box through the whole cell:</p>
+        <ol class="flow">
+          <li><b>Eject</b><span>a box from the magazine</span></li>
+          <li><b>Pick</b><span>it with the vacuum head, rotate, and set it on the conveyor</span></li>
+          <li><b>Scan</b><span>its barcode at the stopper</span></li>
+          <li><b>Sort</b><span>the reject cylinder pushes it off, or it rides on to the exit sensor</span></li>
+        </ol>
+        <p class="build-note">Step bits make each move finish before the next one starts, and short delay timers smooth the motion. The stack light shows where the machine is: amber blinking while it resets, green when it&rsquo;s home.</p>
+        <div class="build-chips"><span>Allen-Bradley PLC</span><span>Studio 5000</span><span>Ladder logic</span><span>Pneumatics</span><span>Vacuum pick &amp; place</span><span>Sensors</span></div>
+      </div>
+    </article>
+
+    <article class="build build--flip">
+      <div class="build-media">
+        <img class="build-main build-square" src="images/builds/cinewhoop_3in.jpg" alt="3-inch Cinewhoop with prop ducts next to its RadioMaster radio" loading="lazy">
+      </div>
+      <div class="build-body">
+        <div class="build-kicker"><span class="tag">Drone build</span><span>December 2026</span></div>
+        <h3>3-inch Cinewhoop</h3>
+        <p>A 3-inch FPV Cinewhoop on a carbon frame with full prop ducts, red tri-blade props and a soft-mounted FPV camera, flown on a RadioMaster radio.</p>
+        <p class="build-note">The ducts are the point: they let it fly tight indoor lines and close to people without the props hitting anything.</p>
+        <div class="build-chips"><span>3-inch props</span><span>Ducted carbon frame</span><span>FPV camera</span><span>RadioMaster</span></div>
+      </div>
+    </article>
+</section>
 
 
 <!-- =========================== RECENT NEWS =========================== -->
@@ -2212,5 +2351,15 @@ footer .built {
 </footer>
 
 <script async src="https://www.instagram.com/embed.js"></script>
+<script>
+/* Spotlight that follows the cursor across the org cards. */
+document.querySelectorAll('.org-card').forEach(function (card) {
+  card.addEventListener('pointermove', function (e) {
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+</script>
 </body>
 </html>
